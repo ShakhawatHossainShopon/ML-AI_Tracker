@@ -15,7 +15,6 @@
 - [ ] Regularization
 - [ ] Dropout and batch normalization
 - [ ] Tensors
-- [ ] TensorFlow/Keras and PyTorch
 
 ## 🚀 Capstone Project in this Phase
 - [Project_03_Train_and_Serve_a_Neural_Network_API](./Projects/Project_03_Train_and_Serve_a_Neural_Network_API/): **AI Capstone:** Train and Serve a Neural Network API

@@ -1,6 +1,6 @@
 # AI Capstone: Train and Serve a Neural Network API
 
-**Phase:** Phase 14 — Deep Learning Fundamentals  
+**Phase:** Phase 11 — Deep Learning Fundamentals  
 **Track:** `AI`  
 **Status:** `Pending` ⚪  
 
