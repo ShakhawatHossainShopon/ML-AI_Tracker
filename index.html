@@ -630,6 +630,51 @@
             .track-banner h2 { font-size: 1.05rem; }
             .track-banner p { font-size: 0.82rem; }
         }
+        .yt-copy-btn {
+            margin-left: 0.45rem;
+            font-size: 0.75rem;
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+            padding: 0.16rem 0.5rem;
+            border-radius: 4px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            vertical-align: middle;
+        }
+        .yt-copy-btn:hover {
+            background: #fee2e2;
+            border-color: #fca5a5;
+        }
+        .yt-copy-btn.copied {
+            background: #dcfce7;
+            color: #15803d;
+            border-color: #86efac;
+        }
+        .yt-toast {
+            position: fixed;
+            bottom: 1.25rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #0f172a;
+            color: #ffffff;
+            padding: 0.65rem 1.1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            max-width: 92vw;
+            text-align: center;
+        }
+        .yt-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
 </style>
 </head>
 <body>
@@ -6860,8 +6905,112 @@ function exportTracker() {
     dlAnchorElem.click();
 }
 
+
+const PHASE_YT_KEYWORDS = {
+    '01': 'NumPy',
+    '02': 'Pandas',
+    '03': 'Python EDA Data Visualization',
+    '04': 'SQL',
+    '05': 'Python Data Engineering',
+    '06': 'Feature Engineering Machine Learning',
+    '07': 'Machine Learning',
+    '08': 'Machine Learning',
+    '09': 'Machine Learning',
+    '10': 'Time Series Forecasting Python',
+    '11': 'Deep Learning',
+    '12': 'PyTorch',
+    '13': 'TensorFlow Keras',
+    '14': 'Computer Vision',
+    '15': 'NLP',
+    '16': 'LLM Generative AI',
+    '17': 'RAG LLM',
+    '18': 'AI App Development',
+    '19': 'AI Agents',
+    '20': 'LLM Fine Tuning',
+    '21': 'MLOps LLMOps',
+    '22': 'Cloud AI Deployment',
+    '23': 'AI Engineering'
+};
+
+let ytToastTimer = null;
+function showYtToast(msg) {
+    let toast = document.getElementById('yt-toast');
+    if (!toast) {
+        toast = document.createElement('div');
+        toast.id = 'yt-toast';
+        toast.className = 'yt-toast';
+        document.body.appendChild(toast);
+    }
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(ytToastTimer);
+    ytToastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+}
+
+function buildYouTubeTitle(phaseNum, rawTopicText) {
+    const keyword = PHASE_YT_KEYWORDS[phaseNum] || 'AI Machine Learning';
+    const cleanTopic = rawTopicText.replace(/^\d+\.\s*/, '').trim();
+    const firstWord = keyword.split(' ')[0].toLowerCase();
+    const hasKeyword = cleanTopic.toLowerCase().includes(firstWord);
+    const base = hasKeyword ? cleanTopic : `${keyword} ${cleanTopic}`;
+    return `${base} tutorial`;
+}
+
+function copyToClipboard(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+    }
+    fallbackCopy(text);
+    return Promise.resolve();
+}
+
+function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+}
+
+function initYouTubeCopyButtons() {
+    document.querySelectorAll('.topic-item').forEach(item => {
+        const nameEl = item.querySelector('.topic-name');
+        if (!nameEl || nameEl.querySelector('.yt-copy-btn')) return;
+        const dataId = item.getAttribute('data-id') || '';
+        const match = dataId.match(/ai_p(\d+)_/);
+        const phaseNum = match ? match[1] : '';
+        const clone = nameEl.cloneNode(true);
+        clone.querySelectorAll('.topic-link-badge, .yt-copy-btn').forEach(el => el.remove());
+        const ytTitle = buildYouTubeTitle(phaseNum, clone.textContent || '');
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'yt-copy-btn';
+        btn.title = `Copy YouTube search: ${ytTitle}`;
+        btn.textContent = '📋 Copy YT';
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            copyToClipboard(ytTitle).then(() => {
+                btn.classList.add('copied');
+                btn.textContent = '✅ Copied!';
+                showYtToast(`🎬 Copied YT Title: "${ytTitle}"`);
+                setTimeout(() => {
+                    btn.classList.remove('copied');
+                    btn.textContent = '📋 Copy YT';
+                }, 1500);
+            });
+        });
+        nameEl.appendChild(btn);
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('change', onRadioChange);
+    initYouTubeCopyButtons();
     setTrack(activeTrack);
     fetchRemoteState();
 });
