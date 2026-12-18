@@ -539,9 +539,9 @@
 
         /* Track Switcher & Track Banners */
         .track-switcher {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.6rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 0.55rem;
             margin-bottom: 1.25rem;
             background: #ffffff;
             padding: 0.75rem;
@@ -550,13 +550,11 @@
             box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
         }
         .track-tab-btn {
-            flex: 1;
-            min-width: 190px;
             display: flex;
             flex-direction: column;
             align-items: flex-start;
-            gap: 0.2rem;
-            padding: 0.75rem 1rem;
+            gap: 0.18rem;
+            padding: 0.65rem 0.85rem;
             border-radius: 8px;
             border: 1.5px solid var(--border);
             background: #f8fafc;
@@ -570,58 +568,44 @@
             border-color: var(--border-subtle);
         }
         .track-tab-btn .track-tab-title {
-            font-size: 0.96rem;
+            font-size: 0.9rem;
             font-weight: 800;
             color: var(--text-main);
         }
         .track-tab-btn .track-tab-sub {
-            font-size: 0.78rem;
+            font-size: 0.74rem;
             font-weight: 600;
             color: var(--text-muted);
         }
-        .track-tab-btn.active-core {
-            background: #eff6ff;
-            border-color: #2563eb;
-            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12);
-        }
-        .track-tab-btn.active-core .track-tab-title { color: #1d4ed8; }
-        .track-tab-btn.active-agentic {
-            background: #faf5ff;
-            border-color: #9333ea;
-            box-shadow: 0 2px 8px rgba(147, 51, 234, 0.12);
-        }
+        .track-tab-btn.active-data { background: #ecfeff; border-color: #0891b2; box-shadow: 0 2px 8px rgba(8,145,178,0.12); }
+        .track-tab-btn.active-data .track-tab-title { color: #0e7490; }
+        .track-tab-btn.active-ml { background: #eff6ff; border-color: #2563eb; box-shadow: 0 2px 8px rgba(37,99,235,0.12); }
+        .track-tab-btn.active-ml .track-tab-title { color: #1d4ed8; }
+        .track-tab-btn.active-dl { background: #fff7ed; border-color: #ea580c; box-shadow: 0 2px 8px rgba(234,88,12,0.12); }
+        .track-tab-btn.active-dl .track-tab-title { color: #c2410c; }
+        .track-tab-btn.active-agentic { background: #faf5ff; border-color: #9333ea; box-shadow: 0 2px 8px rgba(147,51,234,0.12); }
         .track-tab-btn.active-agentic .track-tab-title { color: #7e22ce; }
-        .track-tab-btn.active-all {
-            background: #f0fdf4;
-            border-color: #16a34a;
-            box-shadow: 0 2px 8px rgba(22, 163, 74, 0.12);
-        }
+        .track-tab-btn.active-all { background: #f0fdf4; border-color: #16a34a; box-shadow: 0 2px 8px rgba(22,163,74,0.12); }
         .track-tab-btn.active-all .track-tab-title { color: #15803d; }
         .track-banner {
-            padding: 1.15rem 1.5rem;
+            padding: 1.1rem 1.4rem;
             border-radius: 10px;
             margin-bottom: 1.5rem;
             border: 1px solid;
             border-left: 6px solid;
         }
-        .track-banner.track-core {
-            background: #eff6ff;
-            border-color: #bfdbfe;
-            border-left-color: #2563eb;
-        }
-        .track-banner.track-agentic {
-            background: #faf5ff;
-            border-color: #e9d5ff;
-            border-left-color: #9333ea;
-        }
+        .track-banner.track-data { background: #ecfeff; border-color: #a5f3fc; border-left-color: #0891b2; }
+        .track-banner.track-ml { background: #eff6ff; border-color: #bfdbfe; border-left-color: #2563eb; }
+        .track-banner.track-dl { background: #fff7ed; border-color: #fed7aa; border-left-color: #ea580c; }
+        .track-banner.track-agentic { background: #faf5ff; border-color: #e9d5ff; border-left-color: #9333ea; }
         .track-banner h2 {
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             font-weight: 800;
             color: #0f172a;
             margin-bottom: 0.25rem;
         }
         .track-banner p {
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             color: #334155;
             margin: 0;
         }
@@ -634,20 +618,14 @@
             margin-left: 0.5rem;
             vertical-align: middle;
         }
-        .track-badge-core {
-            background: #dbeafe;
-            color: #1e40af;
-        }
-        .track-badge-agentic {
-            background: #f3e8ff;
-            color: #6b21a8;
-        }
-        .track-hidden {
-            display: none !important;
-        }
+        .track-badge-data { background: #cffafe; color: #155e75; }
+        .track-badge-ml { background: #dbeafe; color: #1e40af; }
+        .track-badge-dl { background: #ffedd5; color: #9a3412; }
+        .track-badge-agentic { background: #f3e8ff; color: #6b21a8; }
+        .track-hidden { display: none !important; }
         @media (max-width: 768px) {
-            .track-switcher { padding: 0.5rem; gap: 0.45rem; }
-            .track-tab-btn { min-width: 100%; padding: 0.55rem 0.75rem; }
+            .track-switcher { grid-template-columns: 1fr; padding: 0.5rem; gap: 0.45rem; }
+            .track-tab-btn { padding: 0.55rem 0.75rem; }
             .track-banner { padding: 0.85rem 1rem; margin-bottom: 0.85rem; }
             .track-banner h2 { font-size: 1.05rem; }
             .track-banner p { font-size: 0.82rem; }
@@ -679,25 +657,33 @@
 </div>
 </header>
 <div class="track-switcher" id="track-switcher">
-<button class="track-tab-btn active-core" data-track-tab="core" onclick="setTrack('core')" type="button">
-<span class="track-tab-title">🧠 Track 1: Core AI &amp; ML Development</span>
-<span class="track-tab-sub" id="tab-sub-core">Phases 01–15 • NumPy, ML, Deep Learning, PyTorch, TF, CV, NLP</span>
+<button class="track-tab-btn active-data" data-track-tab="data" onclick="setTrack('data')" type="button">
+<span class="track-tab-title">📊 Track 1: Data &amp; EDA</span>
+<span class="track-tab-sub">Phases 01–06 • NumPy, Pandas, Viz, SQL, Prep</span>
+</button>
+<button class="track-tab-btn" data-track-tab="ml" onclick="setTrack('ml')" type="button">
+<span class="track-tab-title">⚙️ Track 2: Classical ML</span>
+<span class="track-tab-sub">Phases 07–10 • Intro, Algorithms, Time-Series</span>
+</button>
+<button class="track-tab-btn" data-track-tab="dl" onclick="setTrack('dl')" type="button">
+<span class="track-tab-title">🧠 Track 3: Deep Learning</span>
+<span class="track-tab-sub">Phases 11–15 • DL, PyTorch, TF, CV, NLP</span>
 </button>
 <button class="track-tab-btn" data-track-tab="agentic" onclick="setTrack('agentic')" type="button">
-<span class="track-tab-title">🤖 Track 2: Agentic AI &amp; LLM Engineering</span>
-<span class="track-tab-sub" id="tab-sub-agentic">Phases 16–23 • LLMs, RAG, Agents, Fine-Tuning, MLOps, Cloud</span>
+<span class="track-tab-title">🤖 Track 4: Agentic AI</span>
+<span class="track-tab-sub">Phases 16–23 • LLMs, RAG, Agents, MLOps</span>
 </button>
 <button class="track-tab-btn" data-track-tab="all" onclick="setTrack('all')" type="button">
-<span class="track-tab-title">📚 All Phases (Combined)</span>
-<span class="track-tab-sub" id="tab-sub-all">All 23 Phases together</span>
+<span class="track-tab-title">📚 All Phases (23)</span>
+<span class="track-tab-sub">Full Syllabus Combined</span>
 </button>
 </div>
-<div class="track-banner track-core" data-track="core">
-<h2>🧠 Track 1: Core AI &amp; ML Development (Phases 01–15)</h2>
-<p>Data manipulation, statistics, classical Machine Learning, Deep Learning, PyTorch, TensorFlow/Keras, Computer Vision, and NLP.</p>
+<div class="track-banner track-data" data-track="data">
+<h2>📊 Track 1: Data, Visualization &amp; EDA (Phases 01–06)</h2>
+<p>NumPy, Pandas, Data Visualization &amp; EDA, SQL, Data Collection, এবং Feature Engineering।</p>
 </div>
-<div class="phase-card" data-track="core">
-<div class="phase-title">Phase 01 — NumPy <span class="track-badge track-badge-core">Core ML</span></div>
+<div class="phase-card" data-track="data">
+<div class="phase-title">Phase 01 — NumPy <span class="track-badge track-badge-data">Data &amp; EDA</span></div>
 <div class="sub-heading">Topics</div>
 <ul class="topics-list"><li class="topic-item" data-id="ai_p01_t01">
 <span class="topic-name"><strong>01.</strong> Arrays and dimensions <a class="topic-link-badge" href="Phase_01_NumPy/Topics/01_Arrays_and_Dimensions/index.html">📖 Study Guide</a> <a class="topic-link-badge" href="Phase_01_NumPy/Topics/01_Arrays_and_Dimensions/Project/index.html">🚀 Project Breakdown</a></span>
@@ -895,8 +881,8 @@
 </div>
 </div></div>
 </div>
-<div class="phase-card" data-track="core">
-<div class="phase-title">Phase 02 — Pandas and Data Manipulation <span class="track-badge track-badge-core">Core ML</span></div>
+<div class="phase-card" data-track="data">
+<div class="phase-title">Phase 02 — Pandas and Data Manipulation <span class="track-badge track-badge-data">Data &amp; EDA</span></div>
 <div class="sub-heading">Topics</div>
 <ul class="topics-list"><li class="topic-item" data-id="ai_p02_t01">
 <span class="topic-name"><strong>01.</strong> Series and DataFrames <a class="topic-link-badge" href="Phase_02_Pandas_and_Data_Manipulation/Topics/01_Series_and_DataFrames/index.html">📖 Study Guide</a> <a class="topic-link-badge" href="Phase_02_Pandas_and_Data_Manipulation/Topics/01_Series_and_DataFrames/Project/index.html">🚀 Project Breakdown</a></span>
@@ -1126,8 +1112,8 @@
 </div>
 </div></div>
 </div>
-<div class="phase-card" data-track="core">
-<div class="phase-title">Phase 03 — Data Visualization and EDA <span class="track-badge track-badge-core">Core ML</span></div>
+<div class="phase-card" data-track="data">
+<div class="phase-title">Phase 03 — Data Visualization and EDA <span class="track-badge track-badge-data">Data &amp; EDA</span></div>
 <div class="sub-heading">Topics</div>
 <ul class="topics-list"><li class="topic-item" data-id="ai_p03_t01">
 <span class="topic-name"><strong>01.</strong> Matplotlib</span>
@@ -1325,8 +1311,8 @@
 </div>
 </div></div>
 </div>
-<div class="phase-card" data-track="core">
-<div class="phase-title">Phase 04 — SQL and Database Management <span class="track-badge track-badge-core">Core ML</span></div>
+<div class="phase-card" data-track="data">
+<div class="phase-title">Phase 04 — SQL and Database Management <span class="track-badge track-badge-data">Data &amp; EDA</span></div>
 <div class="sub-heading">Topics</div>
 <ul class="topics-list"><li class="topic-item" data-id="ai_p04_t01">
 <span class="topic-name"><strong>01.</strong> Database fundamentals</span>
@@ -1556,8 +1542,8 @@
 </div>
 </div></div>
 </div>
-<div class="phase-card" data-track="core">
-<div class="phase-title">Phase 05 — Data Collection and Engineering <span class="track-badge track-badge-core">Core ML</span></div>
+<div class="phase-card" data-track="data">
+<div class="phase-title">Phase 05 — Data Collection and Engineering <span class="track-badge track-badge-data">Data &amp; EDA</span></div>
 <div class="sub-heading">Topics</div>
 <ul class="topics-list"><li class="topic-item" data-id="ai_p05_t01">
 <span class="topic-name"><strong>01.</strong> Data sources and formats</span>
@@ -1803,8 +1789,8 @@
 </div>
 </div></div>
 </div>
-<div class="phase-card" data-track="core">
-<div class="phase-title">Phase 06 — Feature Engineering and Data Preparation <span class="track-badge track-badge-core">Core ML</span></div>
+<div class="phase-card" data-track="data">
+<div class="phase-title">Phase 06 — Feature Engineering and Data Preparation <span class="track-badge track-badge-data">Data &amp; EDA</span></div>
 <div class="sub-heading">Topics</div>
 <ul class="topics-list"><li class="topic-item" data-id="ai_p06_t01">
 <span class="topic-name"><strong>01.</strong> Data preprocessing</span>
@@ -2034,8 +2020,12 @@
 </div>
 </div></div>
 </div>
-<div class="phase-card" data-track="core">
-<div class="phase-title">Phase 07 — Machine Learning Fundamentals <span class="track-badge track-badge-core">Core ML</span></div>
+<div class="track-banner track-ml" data-track="ml">
+<h2>⚙️ Track 2: Classical ML &amp; Algorithms (Phases 07–10)</h2>
+<p>Machine Learning Introduction, Core &amp; Advanced Algorithms, এবং Time-Series Forecasting।</p>
+</div>
+<div class="phase-card" data-track="ml">
+<div class="phase-title">Phase 07 — Machine Learning Fundamentals <span class="track-badge track-badge-ml">Classical ML</span></div>
 <div class="sub-heading">Topics</div>
 <ul class="topics-list"><li class="topic-item" data-id="ai_p07_t01">
 <span class="topic-name"><strong>01.</strong> What is Machine Learning?</span>
@@ -2281,8 +2271,8 @@
 </div>
 </div></div>
 </div>
-<div class="phase-card" data-track="core">
-<div class="phase-title">Phase 08 — Machine Learning Algorithms <span class="track-badge track-badge-core">Core ML</span></div>
+<div class="phase-card" data-track="ml">
+<div class="phase-title">Phase 08 — Machine Learning Algorithms <span class="track-badge track-badge-ml">Classical ML</span></div>
 <div class="sub-heading">Topics</div>
 <ul class="topics-list"><li class="topic-item" data-id="ai_p08_t01">
 <span class="topic-name"><strong>01.</strong> Linear Regression</span>
@@ -2560,8 +2550,8 @@
 </div>
 </div></div>
 </div>
-<div class="phase-card" data-track="core">
-<div class="phase-title">Phase 09 — Advanced Machine Learning <span class="track-badge track-badge-core">Core ML</span></div>
+<div class="phase-card" data-track="ml">
+<div class="phase-title">Phase 09 — Advanced Machine Learning <span class="track-badge track-badge-ml">Classical ML</span></div>
 <div class="sub-heading">Topics</div>
 <ul class="topics-list"><li class="topic-item" data-id="ai_p09_t01">
 <span class="topic-name"><strong>01.</strong> Advanced feature selection</span>
@@ -2807,8 +2797,8 @@
 </div>
 </div></div>
 </div>
-<div class="phase-card" data-track="core">
-<div class="phase-title">Phase 10 — Time-Series Analysis and Forecasting <span class="track-badge track-badge-core">Core ML</span></div>
+<div class="phase-card" data-track="ml">
+<div class="phase-title">Phase 10 — Time-Series Analysis and Forecasting <span class="track-badge track-badge-ml">Classical ML</span></div>
 <div class="sub-heading">Topics</div>
 <ul class="topics-list"><li class="topic-item" data-id="ai_p10_t01">
 <span class="topic-name"><strong>01.</strong> Time-series fundamentals</span>
@@ -3038,8 +3028,12 @@
 </div>
 </div></div>
 </div>
-<div class="phase-card" data-track="core">
-<div class="phase-title">Phase 11 — Deep Learning Fundamentals <span class="track-badge track-badge-core">Core ML</span></div>
+<div class="track-banner track-dl" data-track="dl">
+<h2>🧠 Track 3: Deep Learning, CV &amp; NLP (Phases 11–15)</h2>
+<p>Neural Networks, PyTorch, TensorFlow &amp; Keras, Computer Vision, এবং Natural Language Processing।</p>
+</div>
+<div class="phase-card" data-track="dl">
+<div class="phase-title">Phase 11 — Deep Learning Fundamentals <span class="track-badge track-badge-dl">Deep Learning</span></div>
 <div class="sub-heading">Topics</div>
 <ul class="topics-list"><li class="topic-item" data-id="ai_p11_t01">
 <span class="topic-name"><strong>01.</strong> Neural network fundamentals</span>
@@ -3285,8 +3279,8 @@
 </div>
 </div></div>
 </div>
-<div class="phase-card" data-track="core">
-<div class="phase-title">Phase 12 — PyTorch <span class="track-badge track-badge-core">Core ML</span></div>
+<div class="phase-card" data-track="dl">
+<div class="phase-title">Phase 12 — PyTorch <span class="track-badge track-badge-dl">Deep Learning</span></div>
 <div class="sub-heading">Topics</div>
 <ul class="topics-list"><li class="topic-item" data-id="ai_p12_t01">
 <span class="topic-name"><strong>01.</strong> PyTorch installation and ecosystem</span>
@@ -3548,8 +3542,8 @@
 </div>
 </div></div>
 </div>
-<div class="phase-card" data-track="core">
-<div class="phase-title">Phase 13 — TensorFlow and Keras <span class="track-badge track-badge-core">Core ML</span></div>
+<div class="phase-card" data-track="dl">
+<div class="phase-title">Phase 13 — TensorFlow and Keras <span class="track-badge track-badge-dl">Deep Learning</span></div>
 <div class="sub-heading">Topics</div>
 <ul class="topics-list"><li class="topic-item" data-id="ai_p13_t01">
 <span class="topic-name"><strong>01.</strong> TensorFlow and Keras architecture</span>
@@ -3795,8 +3789,8 @@
 </div>
 </div></div>
 </div>
-<div class="phase-card" data-track="core">
-<div class="phase-title">Phase 14 — Computer Vision <span class="track-badge track-badge-core">Core ML</span></div>
+<div class="phase-card" data-track="dl">
+<div class="phase-title">Phase 14 — Computer Vision <span class="track-badge track-badge-dl">Deep Learning</span></div>
 <div class="sub-heading">Topics</div>
 <ul class="topics-list"><li class="topic-item" data-id="ai_p14_t01">
 <span class="topic-name"><strong>01.</strong> Digital image fundamentals</span>
@@ -4042,8 +4036,8 @@
 </div>
 </div></div>
 </div>
-<div class="phase-card" data-track="core">
-<div class="phase-title">Phase 15 — Natural Language Processing (NLP) <span class="track-badge track-badge-core">Core ML</span></div>
+<div class="phase-card" data-track="dl">
+<div class="phase-title">Phase 15 — Natural Language Processing (NLP) <span class="track-badge track-badge-dl">Deep Learning</span></div>
 <div class="sub-heading">Topics</div>
 <ul class="topics-list"><li class="topic-item" data-id="ai_p15_t01">
 <span class="topic-name"><strong>01.</strong> Text preprocessing</span>
@@ -4322,8 +4316,8 @@
 </div></div>
 </div>
 <div class="track-banner track-agentic" data-track="agentic">
-<h2>🤖 Track 2: Agentic AI &amp; LLM Engineering (Phases 16–23)</h2>
-<p>Generative AI, LLMs, RAG &amp; Vector Databases, Full-Stack AI Apps, Multi-Agent Systems, Fine-Tuning, MLOps/LLMOps, Cloud &amp; Capstone.</p>
+<h2>🤖 Track 4: Agentic AI &amp; LLM Engineering (Phases 16–23)</h2>
+<p>Generative AI, LLMs, RAG &amp; Vector Databases, AI Apps, Multi-Agent Systems, Fine-Tuning, MLOps &amp; Capstone।</p>
 </div>
 <div class="phase-card" data-track="agentic">
 <div class="phase-title">Phase 16 — Generative AI and LLM Fundamentals <span class="track-badge track-badge-agentic">Agentic AI</span></div>
@@ -6655,31 +6649,37 @@
 </table>
 </div>
 <div class="section-card">
-<h2>Recommended Learning Order (Track-by-Track)</h2>
-<div data-track="core">
-<div class="sub-heading">🧠 Track 1: Core AI &amp; ML Development</div>
+<h2>Recommended Learning Order (4 Tracks)</h2>
+<div data-track="data">
+<div class="sub-heading">📊 Track 1: Data &amp; EDA (Phases 01–06)</div>
 <ol class="roadmap-list">
 <li>NumPy &amp; Pandas</li>
-<li>Data Visualization, EDA &amp; SQL</li>
-<li>Data Collection &amp; Feature Engineering</li>
-<li>Machine Learning Fundamentals &amp; Algorithms</li>
-<li>Advanced Machine Learning &amp; Time-Series</li>
+<li>Data Visualization and EDA</li>
+<li>SQL, Data Collection &amp; Feature Engineering</li>
+</ol>
+</div>
+<div data-track="ml" style="margin-top: 1.1rem;">
+<div class="sub-heading">⚙️ Track 2: Classical ML &amp; Algorithms (Phases 07–10)</div>
+<ol class="roadmap-list">
+<li>Machine Learning Fundamentals (Intro)</li>
+<li>Machine Learning Algorithms</li>
+<li>Advanced ML &amp; Time-Series Forecasting</li>
+</ol>
+</div>
+<div data-track="dl" style="margin-top: 1.1rem;">
+<div class="sub-heading">🧠 Track 3: Deep Learning, CV &amp; NLP (Phases 11–15)</div>
+<ol class="roadmap-list">
 <li>Deep Learning Fundamentals</li>
 <li>PyTorch &amp; TensorFlow/Keras</li>
 <li>Computer Vision &amp; NLP</li>
 </ol>
 </div>
-<div data-track="agentic" style="margin-top: 1.25rem;">
-<div class="sub-heading">🤖 Track 2: Agentic AI &amp; LLM Engineering</div>
+<div data-track="agentic" style="margin-top: 1.1rem;">
+<div class="sub-heading">🤖 Track 4: Agentic AI &amp; LLM Engineering (Phases 16–23)</div>
 <ol class="roadmap-list">
-<li>Generative AI and LLM Fundamentals</li>
-<li>RAG and Vector Databases</li>
-<li>AI Application Development</li>
-<li>AI Agents and Agentic Systems</li>
-<li>Fine-Tuning and Advanced LLM Engineering</li>
-<li>MLOps and LLMOps</li>
-<li>Cloud, Scaling and Production AI</li>
-<li>Capstone and Portfolio</li>
+<li>Generative AI, LLMs &amp; RAG</li>
+<li>AI Apps, Agents &amp; Fine-Tuning</li>
+<li>MLOps, Cloud &amp; Capstone</li>
 </ol>
 </div>
 <div class="important-box">
@@ -6764,7 +6764,9 @@ async function pushRemoteState(id, status) {
 }
 
 const TRACK_STORAGE_KEY = 'ai_dev_active_track_v1';
-let activeTrack = localStorage.getItem(TRACK_STORAGE_KEY) || 'core';
+const validTracks = ['data', 'ml', 'dl', 'agentic', 'all'];
+let savedTrack = localStorage.getItem(TRACK_STORAGE_KEY);
+let activeTrack = validTracks.includes(savedTrack) ? savedTrack : 'data';
 
 function setTrack(track) {
     activeTrack = track;
@@ -6779,7 +6781,7 @@ function setTrack(track) {
     });
     document.querySelectorAll('.track-tab-btn').forEach(btn => {
         const t = btn.getAttribute('data-track-tab');
-        btn.classList.remove('active-core', 'active-agentic', 'active-all');
+        btn.classList.remove('active-data', 'active-ml', 'active-dl', 'active-agentic', 'active-all');
         if (t === track) {
             btn.classList.add('active-' + t);
         }
