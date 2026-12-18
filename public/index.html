@@ -675,6 +675,20 @@
             opacity: 1;
             transform: translateX(-50%) translateY(0);
         }
+        .yt-lang-select {
+            background: #fef2f2;
+            color: #b91c1c;
+            border: 1px solid #fecaca;
+            padding: 0.35rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            outline: none;
+        }
+        .yt-lang-select:hover {
+            background: #fee2e2;
+        }
 </style>
 </head>
 <body>
@@ -689,6 +703,12 @@
 <div class="progress-inner" id="progress-bar"></div>
 </div>
 <div class="tracker-actions">
+<select class="yt-lang-select" id="yt-lang-select" onchange="setYtLang(this.value)" title="YouTube Search Language">
+<option value="both">🎬 YT: Hindi &amp; Bangla</option>
+<option value="bangla">🎬 YT: Bangla</option>
+<option value="hindi">🎬 YT: Hindi</option>
+<option value="en">🎬 YT: English</option>
+</select>
 <button class="tracker-btn" onclick="resetTracker()">Reset All</button>
 <button class="tracker-btn" onclick="exportTracker()">Save Backup</button>
 </div>
@@ -6947,13 +6967,43 @@ function showYtToast(msg) {
     ytToastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
 }
 
+const YT_LANG_KEY = 'ai_dev_yt_lang_v1';
+let activeYtLang = localStorage.getItem(YT_LANG_KEY) || 'both';
+
+function setYtLang(lang) {
+    activeYtLang = lang;
+    localStorage.setItem(YT_LANG_KEY, lang);
+    const sel = document.getElementById('yt-lang-select');
+    if (sel) sel.value = lang;
+    // Update button tooltips
+    document.querySelectorAll('.topic-item').forEach(item => {
+        const btn = item.querySelector('.yt-copy-btn');
+        if (!btn) return;
+        const ytTitle = getTopicYtTitle(item);
+        btn.title = `Copy YouTube search: ${ytTitle}`;
+    });
+}
+
 function buildYouTubeTitle(phaseNum, rawTopicText) {
     const keyword = PHASE_YT_KEYWORDS[phaseNum] || 'AI Machine Learning';
     const cleanTopic = rawTopicText.replace(/^\d+\.\s*/, '').trim();
     const firstWord = keyword.split(' ')[0].toLowerCase();
     const hasKeyword = cleanTopic.toLowerCase().includes(firstWord);
     const base = hasKeyword ? cleanTopic : `${keyword} ${cleanTopic}`;
+    if (activeYtLang === 'both') return `${base} tutorial in Hindi Bangla`;
+    if (activeYtLang === 'bangla') return `${base} tutorial in Bangla`;
+    if (activeYtLang === 'hindi') return `${base} tutorial in Hindi`;
     return `${base} tutorial`;
+}
+
+function getTopicYtTitle(item) {
+    const nameEl = item.querySelector('.topic-name');
+    const dataId = item.getAttribute('data-id') || '';
+    const match = dataId.match(/ai_p(\d+)_/);
+    const phaseNum = match ? match[1] : '';
+    const clone = nameEl.cloneNode(true);
+    clone.querySelectorAll('.topic-link-badge, .yt-copy-btn').forEach(el => el.remove());
+    return buildYouTubeTitle(phaseNum, clone.textContent || '');
 }
 
 function copyToClipboard(text) {
@@ -6979,13 +7029,7 @@ function initYouTubeCopyButtons() {
     document.querySelectorAll('.topic-item').forEach(item => {
         const nameEl = item.querySelector('.topic-name');
         if (!nameEl || nameEl.querySelector('.yt-copy-btn')) return;
-        const dataId = item.getAttribute('data-id') || '';
-        const match = dataId.match(/ai_p(\d+)_/);
-        const phaseNum = match ? match[1] : '';
-        const clone = nameEl.cloneNode(true);
-        clone.querySelectorAll('.topic-link-badge, .yt-copy-btn').forEach(el => el.remove());
-        const ytTitle = buildYouTubeTitle(phaseNum, clone.textContent || '');
-
+        const ytTitle = getTopicYtTitle(item);
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'yt-copy-btn';
@@ -6994,10 +7038,11 @@ function initYouTubeCopyButtons() {
         btn.addEventListener('click', (e) => {
             e.preventDefault();
             e.stopPropagation();
-            copyToClipboard(ytTitle).then(() => {
+            const currentTitle = getTopicYtTitle(item);
+            copyToClipboard(currentTitle).then(() => {
                 btn.classList.add('copied');
                 btn.textContent = '✅ Copied!';
-                showYtToast(`🎬 Copied YT Title: "${ytTitle}"`);
+                showYtToast(`🎬 Copied YT Title: "${currentTitle}"`);
                 setTimeout(() => {
                     btn.classList.remove('copied');
                     btn.textContent = '📋 Copy YT';
@@ -7011,6 +7056,7 @@ function initYouTubeCopyButtons() {
 document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('change', onRadioChange);
     initYouTubeCopyButtons();
+    setYtLang(activeYtLang);
     setTrack(activeTrack);
     fetchRemoteState();
 });
